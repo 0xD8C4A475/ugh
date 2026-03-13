@@ -34,6 +34,7 @@ brews:
   - repository:
       owner: 0xD8C4A475
       name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     homepage: "https://github.com/0xD8C4A475/ugh"
     description: "Pipe any error message. Get a human explanation."
     license: "Unlicense"
