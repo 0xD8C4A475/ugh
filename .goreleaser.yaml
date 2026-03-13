@@ -1,0 +1,44 @@
+version: 2
+
+project_name: ugh
+
+builds:
+  - main: ./main.go
+    binary: ugh
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - format: tar.gz
+    name_template: "ugh_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+
+brews:
+  - repository:
+      owner: 0xD8C4A475
+      name: homebrew-tap
+    homepage: "https://github.com/0xD8C4A475/ugh"
+    description: "Pipe any error message. Get a human explanation."
+    license: "Unlicense"
+
+release:
+  github:
+    owner: 0xD8C4A475
+    name: ugh

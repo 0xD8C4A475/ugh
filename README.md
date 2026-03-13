@@ -59,10 +59,21 @@ $ git push origin main 2>&1 | ugh
 ## Install
 
 ```bash
-# Go
+# Go (any platform)
 go install github.com/0xD8C4A475/ugh@latest
 
-# Or build from source
+# Homebrew (macOS/Linux)
+brew tap 0xD8C4A475/tap && brew install ugh
+
+# Arch Linux (AUR)
+yay -S ugh
+
+# Manual download
+# → https://github.com/0xD8C4A475/ugh/releases/latest
+```
+
+### Build from source
+```bash
 git clone https://github.com/0xD8C4A475/ugh.git
 cd ugh
 go build -o ugh .
